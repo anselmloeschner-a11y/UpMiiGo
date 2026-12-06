@@ -64,59 +64,28 @@ Nutzer fügen in **Obtainium** einfach `https://github.com/<konto>/upmiigo` hinz
 
 ## 4. Eigenes F-Droid-Repo auf upmiigo.de
 
-Einmalig auf dem Server (Debian/Ubuntu):
+Skripte in `tools/fdroid/`. Arbeitsordner auf dem Server: `/srv/fdroid` (mit Repo-Schlüssel, nicht öffentlich),
+öffentlich: `/var/www/upmiigo.de/fdroid/repo` → https://upmiigo.de/fdroid/repo.
 
-```bash
-sudo apt install fdroidserver
-mkdir -p ~/fdroid && cd ~/fdroid
-fdroid init          # legt config.yml und einen eigenen Repo-Schlüssel (keystore.p12) an
+Einmalig (PowerShell im Repo-Wurzelordner):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\fdroid\setup-server.ps1
 ```
 
-In `config.yml` setzen:
-
-```yaml
-repo_url: https://upmiigo.de/fdroid/repo
-repo_name: UpMiiGo
-repo_description: Offizielles F-Droid-Repo der App UpMiiGo.
-repo_icon: icon.png
-```
-
-Der Repo-Schlüssel (`keystore.p12`) signiert nur den Index, nicht die App. Er muss sicher gesichert werden:
-geht er verloren, müssen alle Nutzer das Repo neu hinzufügen.
-
-Metadaten: `metadata/de.upmiigo.miibmsreader.yml` anlegen, z. B.
-
-```yaml
-License: GPL-3.0-or-later
-AuthorName: Anselm L.
-WebSite: https://upmiigo.de
-SourceCode: https://github.com/<konto>/upmiigo
-IssueTracker: https://github.com/<konto>/upmiigo/issues
-Categories:
-  - Connectivity
-  - Science & Education
-AntiFeatures:
-  NonFreeNet:
-    en-US: Optional anonymous SoH comparison and update check use upmiigo.de.
-```
-
-Texte, Icon und Screenshots: den Inhalt von `fastlane/metadata/android/` aus dem App-Repo nach
-`~/fdroid/metadata/de.upmiigo.miibmsreader/` kopieren (gleiche Ordnerstruktur, `de-DE/`, `en-US/`).
+Das installiert `fdroidserver` (Debian-Paket), legt `/srv/fdroid` mit eigenem Repo-Schlüssel an, übernimmt die
+Texte/Bilder aus `fastlane/metadata/android` und gibt am Ende den Repo-Link mit Fingerabdruck aus.
+Der Repo-Schlüssel (`keystore.p12` + `config.yml`, Kopie in `/root/fdroid-backup/`) signiert nur den Index.
+**Zusätzlich offline sichern:** Geht er verloren, müssen alle Nutzer das Repo neu hinzufügen.
 
 Je Version:
 
-```bash
-cp /tmp/upmiigo-1.6.0.apk ~/fdroid/repo/
-cd ~/fdroid && fdroid update --create-metadata
-sudo rsync -a --delete ~/fdroid/repo/ /var/www/upmiigo.de/fdroid/repo/
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\fdroid\publish-apk.ps1 -Apk "C:\Pfad\de.upmiigo.miibmsreader-Signed.apk" -Version 1.6.0
 ```
 
-`fdroid update` legt dazu `repo/index.html` mit Repo-Link, Fingerabdruck und QR-Code an. Der Link hat die Form
-`https://upmiigo.de/fdroid/repo?fingerprint=<SHA-256 des Repo-Schlüssels>`.
-Nutzer fügen diesen Link in F-Droid, Droid-ify oder Neo Store hinzu.
-
-Hinweis Apache: `/var/www/upmiigo.de/fdroid/` darf nicht vom rsync der Webseite gelöscht werden
-(dort wie bei `download` ein `--exclude fdroid` ergänzen).
+Nutzer fügen den Repo-Link (`https://upmiigo.de/fdroid/repo?fingerprint=…`) in F-Droid, Droid-ify oder Neo Store hinzu.
+Das Webseiten-rsync schließt `fdroid` aus (siehe `website/README.md`).
 
 ## 5. Update-Hinweis in der App
 
