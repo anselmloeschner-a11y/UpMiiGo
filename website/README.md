@@ -69,7 +69,7 @@ ssh <benutzer>@<server>
 
 # Webordner anlegen und Dateien hineinkopieren (rsync fehlt? sudo apt install -y rsync)
 sudo mkdir -p /var/www/upmiigo.de
-sudo rsync -a --delete --exclude deploy --exclude README.md --exclude download /tmp/upmiigo-web/ /var/www/upmiigo.de/
+sudo rsync -a --delete --exclude deploy --exclude README.md --exclude download --exclude fdroid /tmp/upmiigo-web/ /var/www/upmiigo.de/
 sudo chown -R root:root /var/www/upmiigo.de
 sudo find /var/www/upmiigo.de -type d -exec chmod 755 {} \;
 sudo find /var/www/upmiigo.de -type f -exec chmod 644 {} \;
@@ -113,7 +113,7 @@ Im Browser: `https://upmiigo.de/`, `https://upmiigo.de/en/`, Impressum und Daten
 Dateien ändern, wieder nach `/tmp/upmiigo-web/` hochladen (Schritt 2), dann auf dem Server:
 
 ```bash
-sudo rsync -a --delete --exclude deploy --exclude README.md --exclude download /tmp/upmiigo-web/ /var/www/upmiigo.de/
+sudo rsync -a --delete --exclude deploy --exclude README.md --exclude download --exclude fdroid /tmp/upmiigo-web/ /var/www/upmiigo.de/
 ```
 
 Apache muss dafür nicht neu geladen werden. Nur nach Änderungen an `upmiigo-web.conf` nötig:
