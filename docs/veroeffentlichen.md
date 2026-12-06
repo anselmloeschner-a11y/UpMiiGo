@@ -84,6 +84,11 @@ Je Version:
 powershell -ExecutionPolicy Bypass -File tools\fdroid\publish-apk.ps1 -Apk "C:\Pfad\de.upmiigo.miibmsreader-Signed.apk" -Version 1.6.0
 ```
 
+Vorher in `website/index.html` und `website/en/index.html` Version und SHA-256 der APK anpassen.
+Das Skript bringt die APK ins F-Droid-Repo, legt sie als `download/upmiigo-<version>.apk` samt Prüfsumme ab,
+schreibt `download/version.json` (für den Update-Hinweis in der App) und aktualisiert die Webseite.
+Das GitHub-Release (Tag `v<version>`, APK anhängen) legst du auf github.com von Hand an.
+
 Nutzer fügen den Repo-Link (`https://upmiigo.de/fdroid/repo?fingerprint=…`) in F-Droid, Droid-ify oder Neo Store hinzu.
 Das Webseiten-rsync schließt `fdroid` aus (siehe `website/README.md`).
 
