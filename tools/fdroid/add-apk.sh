@@ -4,6 +4,18 @@
 set -euo pipefail
 APK="$1"; VER="$2"; CODE="$3"
 WORK=/srv/fdroid
+
+# fdroidserver 2.2.1 aus Debian 12 kann APKs neuer Build-Tools nicht lesen („res1 must be zero!“),
+# deshalb eine neuere Version in einer eigenen Python-Umgebung (apksigner kommt weiter aus Debian).
+FDROID=/opt/fdroidserver/bin/fdroid
+if ! "$FDROID" --version 2>/dev/null | grep -q '^2\.4\.6'; then
+  echo "== fdroidserver 2.4.6 einrichten (/opt/fdroidserver)"
+  apt-get install -y -qq python3-venv
+  python3 -m venv /opt/fdroidserver
+  /opt/fdroidserver/bin/pip install --quiet --upgrade pip
+  /opt/fdroidserver/bin/pip install --quiet 'fdroidserver==2.4.6'
+fi
+fdroid() { "$FDROID" "$@"; }
 DL=/var/www/upmiigo.de/download
 SRC=/tmp/upmiigo-fdroid
 
