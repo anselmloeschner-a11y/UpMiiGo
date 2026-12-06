@@ -1,0 +1,22 @@
+flowchart TD
+    DONE(["Verbunden"]) --> WATCH{"Link-Überwachung:<br/>Verbindung tot?"}
+    WATCH -- nein --> WATCH
+    WATCH -- ja --> LOST["OnLinkLost: Verbindung freigeben,<br/>alten Socket im Hintergrund schließen<br/>(Fahrtaufzeichnung läuft mit GPS weiter)"]
+    LOST --> OWN{"Verbindung gehörte<br/>dem Hintergrund?"}
+    OWN -- ja --> BGSVC["Minütlicher Dienst übernimmt wieder"]
+    OWN -- nein --> RL
+
+    subgraph RECON["Automatisches Neuverbinden"]
+        RL["Wartezeit berechnen:<br/>1. Versuch nach 3 s, dann alle 10 s,<br/>nach 5 min alle 30 s"]
+        RL --> CD["Countdown in der Statusleiste<br/>„Versuch n in x s · Tippen = sofort“"]
+        CD -- "Tippen" --> TRY
+        CD -- "Zeit abgelaufen" --> SJ{"SOH-Job belegt<br/>den Adapter?"}
+        SJ -- ja --> RL
+        SJ -- nein --> TRY["Versuch mit gespeichertem Adapter<br/>Zeitlimit 25 s"]
+        TRY -- Erfolg --> RE(["Wieder verbunden<br/>SetConnection + Log anhängen"])
+        TRY -- Fehler --> VIS{"App sichtbar oder<br/>&lt; 30 min unsichtbar?"}
+        VIS -- ja --> RL
+        VIS -- nein --> GIVE["Aufgeben"]
+    end
+    GIVE -. "App wieder geöffnet (OnResume)" .-> RL
+    RE --> DONE

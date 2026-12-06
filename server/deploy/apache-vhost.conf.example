@@ -1,0 +1,23 @@
+# /etc/apache2/sites-available/upmiigo-api.conf
+# Apache nimmt die Anfragen an und reicht sie an den Node-Dienst auf 127.0.0.1:3080 weiter.
+# Certbot erzeugt daraus den HTTPS-Teil (upmiigo-api-le-ssl.conf) und leitet HTTP auf HTTPS um.
+<VirtualHost *:80>
+    ServerName api.upmiigo.de
+
+    ProxyPreserveHost On
+    ProxyPass        / http://127.0.0.1:3080/
+    ProxyPassReverse / http://127.0.0.1:3080/
+    ProxyTimeout 20
+
+    # Datenschutz: kein Zugriffsprotokoll (also keine IP-Adressen) …
+    # Ohne eigene CustomLog-Zeile würde Debian/Ubuntu über conf-enabled/other-vhosts-access-log.conf
+    # jeden Aufruf mit IP nach /var/log/apache2/other_vhosts_access.log schreiben. Darum ausdrücklich ins Leere:
+    CustomLog /dev/null common
+    # … und im Fehlerprotokoll keine Client-IP (%a fehlt im Format)
+    ErrorLog ${APACHE_LOG_DIR}/upmiigo-api-error.log
+    ErrorLogFormat "[%{u}t] [%-m:%l] %M"
+
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "no-referrer"
+    ServerSignature Off
+</VirtualHost>

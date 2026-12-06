@@ -1,0 +1,33 @@
+flowchart TD
+    START(["App-Start<br/>MainActivity.OnCreate"]) --> INIT["Theme + Sprache anwenden<br/>Einstellungen laden<br/>SohCapture.Apply: Hintergrunddienst/Job passend starten"]
+    INIT --> ADOPT{"Läuft schon eine<br/>Hintergrundverbindung?<br/>(z. B. Ladelog)"}
+    ADOPT -- ja --> TAKE["App übernimmt Verbindung<br/>AdoptBackgroundConnection"]
+    ADOPT -- nein --> UI
+    TAKE --> UI["Oberfläche im Code aufbauen<br/>App-Leiste · Verbindungsleiste · Reiter"]
+    UI --> ASK{"Erster Start bzw.<br/>„Später erinnern“ fällig?"}
+    ASK -- ja --> DLG["Dialog: SOH anonym vergleichen?<br/>Ja, teilen / Nein / Später erinnern"]
+    ASK -- nein --> MAIN
+    DLG --> MAIN
+
+    MAIN(["Hauptansicht"]) --> CONN["Knopf „Verbinden“<br/>→ siehe Diagramm 2"]
+    MAIN --> TABS{"Reiter"}
+    TABS --> T1["Übersicht<br/>Alles lesen · Live ▶ · Zellen auslesen<br/>SoC, Leistung, Spannung, Strom,<br/>Zellen-Balken, Temperaturen, Kapazität, Fun Facts"]
+    TABS --> T2["Fahrten<br/>Aufzeichnung Start/Stopp, GNSS-Anzeige,<br/>Liste → Detail: Diagramm / Karte,<br/>Bild teilen, CSV, Umbenennen, Löschen"]
+    TABS --> T3["Ladekurve<br/>Automatische Ladeerkennung, AC/DC,<br/>Leistung + SoC über Zeit, CSV, Löschen"]
+    TABS --> T4["0–100<br/>Messung bereit machen → Starterkennung,<br/>Zeiten 30/50/100 km/h, Bestzeiten"]
+    TABS --> T5["SOH<br/>Geschätzter SOH, Datenpunkte,<br/>Punktwolke + anonymer Vergleich"]
+    TABS --> T6["Log (nur Expertenmodus)<br/>Verbindungsprotokoll, eigene Befehle<br/>(nur AT + 22xxxx erlaubt)"]
+    TABS --> T7["Einstellungen<br/>Allgemein, Benachrichtigungen, Anonymer Vergleich,<br/>Darstellung/Sprache, OBD-Adapter, Akku-Variante,<br/>Über, Versionen"]
+
+    T2 -. Start .-> RS[["RecordingService<br/>Vordergrunddienst"]]
+    T5 -. Upload/Abruf .-> SRV[("api.upmiigo.de")]
+    T7 -. Schalter .-> BG[["SohMonitorService / SohJobService"]]
+
+    MAIN --> CLOSE{"App wird geschlossen<br/>(OnDestroy)"}
+    CLOSE -- "Aufzeichnung läuft" --> KEEP1["Verbindung bleibt,<br/>RecordingService nutzt sie"]
+    CLOSE -- "Ladevorgang läuft" --> KEEP2["HandOverToBackground:<br/>Hintergrund trennt nach Ladeende"]
+    CLOSE -- sonst --> DISC["Neuverbinden abbrechen,<br/>Verbindung trennen"]
+
+    AA(["Android Auto<br/>UpMiiGoCarAppService"]) --> AAS["BatteryCarScreen: Liste mit Ladestand,<br/>Leistung, Zellen, Temperatur, SOH, Status<br/>Aktion Verbinden/Trennen (gespeicherter Adapter)<br/>Werte alle 2 s solange sichtbar"]
+    AAS -. gemeinsamer Zustand .-> SESS[("AppSession")]
+    MAIN -. gemeinsamer Zustand .-> SESS

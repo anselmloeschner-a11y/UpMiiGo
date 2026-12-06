@@ -1,0 +1,1 @@
+First release in the UpMiiGo F-Droid repo. New version scheme (versionCode 2010600).

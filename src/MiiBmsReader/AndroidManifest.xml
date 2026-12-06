@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <!-- Android 11 und älter -->
+  <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+  <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+  <!-- Android 12+: Verbindung zu bereits gekoppelten Geräten -->
+  <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+  <!-- Android 12+: Suche nach Bluetooth-LE-Adaptern (Veepeak BLE+ u. a.), ohne Standortbezug -->
+  <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+
+  <!-- Aufzeichnung: GPS, Vordergrund-Dienst, Benachrichtigung, CPU wach halten -->
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+  <!-- Debug-Option „Verbindungsalarm“: kurze Vibration bei Verbinden/Trennen -->
+  <uses-permission android:name="android.permission.VIBRATE" />
+  <!-- SOH-Hintergrundabfrage: Neustart überstehen, Ausnahme von der Akku-Optimierung -->
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+  <!-- Minütliche SOH-Prüfung: Dauerdienst für Bluetooth-Geräte, Wecker auch im Ruhemodus -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+  <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+
+  <!-- Kartenkacheln (OpenStreetMap) -->
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+  <uses-feature android:name="android.hardware.bluetooth" android:required="true" />
+  <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+  <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+  <application android:allowBackup="true" android:label="UpMiiGo" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:localeConfig="@xml/locales_config">
+    <!-- Android Auto (Car App Library, Kategorie IOT) -->
+    <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/automotive_app_desc" />
+    <meta-data android:name="androidx.car.app.minCarApiLevel" android:value="1" />
+  </application>
+</manifest>

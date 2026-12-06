@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nur im Google-Play-Build (-p:UpMiiGoStore=play) über das Haupt-Manifest gelegt. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          xmlns:tools="http://schemas.android.com/tools">
+  <!-- Play erlaubt USE_EXACT_ALARM nur für Wecker-, Timer- und Kalender-Apps -->
+  <uses-permission android:name="android.permission.USE_EXACT_ALARM" tools:node="remove" />
+  <!-- Stattdessen SCHEDULE_EXACT_ALARM ohne maxSdkVersion; ab Android 14 muss der Nutzer es erlauben
+       (Einstellungen → „Hintergrundbetrieb prüfen“), sonst läuft die minütliche Prüfung ungenauer. -->
+  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="replace" />
+  <!-- Kommt ohne Obergrenze aus einer Bibliothek; ab Android 10 wirkungslos, Play fragt sonst nach -->
+  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" tools:node="replace" />
+  <!-- Vorerst ohne Android Auto in der Play-Version (CarApp.cs wird dort nicht kompiliert) -->
+  <application>
+    <meta-data android:name="com.google.android.gms.car.application" tools:node="remove" />
+    <meta-data android:name="androidx.car.app.minCarApiLevel" tools:node="remove" />
+  </application>
+</manifest>

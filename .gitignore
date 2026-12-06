@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+*.user
+node_modules/
+
+# Signierschlüssel nie einchecken
+*.keystore
+*.jks
+*.p12
+
+# Build-Ergebnisse und große Dateien
+*.apk
+*.aab
+website/download/
+obj-play/
+bin-play/

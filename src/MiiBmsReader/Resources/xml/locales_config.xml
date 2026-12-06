@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sprachen der App für die Android-13-Sprachauswahl pro App (Einstellungen → Apps → UpMiiGo → Sprache).
+     Neue Sprache: hier eintragen und Assets/i18n/<sprache>.json anlegen. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+  <locale android:name="de" />
+  <locale android:name="en" />
+</locale-config>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UpMiiGo-App-Icon (Vordergrund): weißer Akku mit Schriftzug "UMG" in Theme-Blau.
+     108x108 dp, Inhalt innerhalb der sicheren Zone (66 dp in der Mitte). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Akku-Körper -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28.5,38 H74.5 A5,5 0 0 1 79.5,43 V65 A5,5 0 0 1 74.5,70 H28.5 A5,5 0 0 1 23.5,65 V43 A5,5 0 0 1 28.5,38 Z" />
+
+    <!-- Pluspol -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M79.5,48 H83 A1.5,1.5 0 0 1 84.5,49.5 V58.5 A1.5,1.5 0 0 1 83,60 H79.5 Z" />
+
+    <!-- Schriftzug UMG -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1565C0"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M32,46 V56 A5,5 0 0 0 42,56 V46 M45,62 V46 L51,55 L57,46 V62 M69.4,48.3 A5.5,8 0 1 0 70.9,55.4 H66" />
+</vector>

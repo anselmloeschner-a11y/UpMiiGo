@@ -1,0 +1,36 @@
+flowchart TD
+    B(["Tippen auf „Verbinden“"]) --> RC{"Läuft gerade<br/>automatisches Neuverbinden?"}
+    RC -- ja --> RCX["Neuverbinden abbrechen,<br/>laufenden Versuch abwarten (max. 20 s)"]
+    RCX --> OK0{"Versuch hat<br/>geklappt?"}
+    OK0 -- ja --> DONE
+    OK0 -- nein --> CON
+    RC -- nein --> CON{"Schon verbunden?"}
+    CON -- ja --> DIS["Trennen:<br/>Live/0–100 stoppen, Aufzeichnung beenden,<br/>SOH-Punkt „Trennen“, Verbindung schließen"]
+    CON -- nein --> PERM{"Bluetooth-Berechtigungen<br/>(Connect, ggf. Scan)?"}
+    PERM -- fehlen --> REQ["Berechtigung anfragen<br/>→ danach erneut verbinden"]
+    PERM -- ok --> JOB{"Hintergrundprüfung (SOH)<br/>belegt den Adapter?"}
+    JOB -- ja --> WAIT["bis 30 s warten"] --> JOB2{"noch belegt?"}
+    JOB2 -- ja --> BUSY["„Adapter ist noch belegt“"]
+    JOB2 -- nein --> BT
+    JOB -- nein --> BT{"Bluetooth an?"}
+    BT -- nein --> BTOFF["„Bluetooth ist aus“"]
+    BT -- ja --> STORED{"Gespeicherter Adapter<br/>(passend zur Adapterart)?"}
+    STORED -- ja --> TRY1["Direkt verbinden"]
+    TRY1 -- Erfolg --> INIT
+    TRY1 -- Fehler --> SCAN
+    STORED -- nein --> SCAN["Suchen:<br/>gekoppelte Classic-Geräte und/oder<br/>5 s BLE-Scan (je nach Adapterart)"]
+    SCAN --> FOUND{"Treffer?"}
+    FOUND -- keine --> NONE["Hinweis: koppeln bzw.<br/>Adapter/Zündung prüfen"]
+    FOUND -- "genau 1 OBD-Adapter" --> TRANS
+    FOUND -- mehrere --> PICK["Auswahl-Dialog"] --> TRANS
+
+    TRANS{"Transport"} -- Classic --> SPP["BluetoothSppTransport<br/>RFCOMM / SPP (z. B. OBDLink LX)"]
+    TRANS -- BLE --> BLE["BleObdTransport<br/>GATT: FFF0 / FFE0 / 18F0 / Vlink / generisch"]
+    SPP --> INIT
+    BLE --> INIT
+    INIT["ELM327 initialisieren<br/>ATZ, ATE0, ATL0, ATS0, ATH1, ATCAF1, ATSP6, ATAT1<br/>(prüft AT FC SH-Unterstützung)"]
+    INIT --> SET["AppSession.SetConnection<br/>Adapter merken"]
+    SET --> START3["startet: Link-Überwachung (alle 2 s),<br/>Lade-Monitor, Fahrterkennung (alle 5 s)"]
+    START3 --> RD["ATRV (12 V), Fahrzeugdaten/VIN,<br/>km-Stand, SOH-Punkt „Verbinden“"]
+    RD --> DONE(["Verbunden"])
+

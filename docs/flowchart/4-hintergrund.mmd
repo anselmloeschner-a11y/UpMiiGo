@@ -1,0 +1,42 @@
+flowchart TD
+    SET(["Einstellungen /<br/>App-Start / Neustart des Handys<br/>(SohBootReceiver)"]) --> APPLY{"SohCapture.Apply:<br/>Was ist eingeschaltet?"}
+    APPLY -- "Ladelog im Hintergrund oder<br/>Fahrten automatisch oder<br/>SOH „Jede Minute“" --> MON[["SohMonitorService<br/>Vordergrunddienst (connectedDevice)<br/>Wecker jede Minute"]]
+    APPLY -- "nur SOH „Alle 15 Minuten“" --> JOB[["SohJobService<br/>JobScheduler, alle 15 min,<br/>ohne Benachrichtigung"]]
+    APPLY -- "alles aus" --> OFF["Dienst und Job stoppen"]
+
+    MON --> CHK
+    JOB --> CHK
+    subgraph CHECK["Eine Hintergrundprüfung (SohCapture)"]
+        CHK{"0–100-Messung<br/>bereit?"} -- ja --> PAUSE["pausiert"]
+        CHK -- nein --> APPCON{"App bereits<br/>verbunden?"}
+        APPCON -- ja --> USE["bestehende Verbindung nutzen:<br/>SOH-Werte lesen"]
+        APPCON -- nein --> FIND{"Bluetooth an +<br/>Adapter bekannt?"}
+        FIND -- nein --> SKIP["überspringen"]
+        FIND -- ja --> C20["Adapter verbinden (max. 20 s)<br/>ELM327 initialisieren"]
+        C20 -- "nicht erreichbar" --> SLEEP
+        C20 --> V12{"ATRV ≥ 13,0 V?"}
+        V12 -- "nein: Auto schläft" --> SLEEP["Keine CAN-Anfragen<br/>ggf. Endpunkt speichern<br/>trennen"]
+        V12 -- "ja: Auto wach" --> READ["SoC, Ah/kWh-Zähler, km,<br/>Temperaturen, BMS-SOH lesen<br/>Start-/Zwischenpunkt (alle 15 min) speichern"]
+        READ --> CUR{"Ladestrom &lt; −5 A und<br/>Ladelog im Hintergrund an?"}
+        CUR -- ja --> KEEPC["Verbindung behalten<br/>(background = true)<br/>→ Lade-Monitor zeichnet auf"]
+        CUR -- nein --> DRV{"Fahrten automatisch an<br/>und ≥ 5 km/h?"}
+        DRV -- ja --> KEEPD["Verbindung behalten<br/>→ Fahrterkennung startet Aufzeichnung"]
+        DRV -- nein --> DISC["sofort trennen"]
+    end
+
+    KEEPC --> CM["ChargeMonitor: alle 10 s<br/>SoC, U, I, P, Temp, Zell-Min/Max"]
+    CM --> CEND{"2 min kein Ladestrom<br/>oder Verbindung weg?"}
+    CEND -- ja --> CSAVE["Ladevorgang speichern (files/charges)<br/>Hintergrundverbindung trennen"]
+
+    KEEPD --> RS
+    subgraph REC["RecordingService (Fahrtaufzeichnung)"]
+        RS[["Vordergrunddienst<br/>Typ location (sonst connectedDevice)<br/>Benachrichtigung + WakeLock"]] --> GPS{"Standort erlaubt?"}
+        GPS -- ja --> LOC["GPS + Fahrzeugdaten"]
+        GPS -- nein --> NOLOC["nur Fahrzeugdaten"]
+        LOC --> LOOP["Recorder: Messpunkt alle 5 s / 10 s / 30 s / 1 min<br/>Zellen höchstens 1× pro Minute"]
+        NOLOC --> LOOP
+        LOOP --> REND{"Ende?<br/>Stopp-Knopf, Trennen,<br/>Auto schläft / steht (Auto-Fahrt)"}
+        REND -- ja --> RSAVE["meta.json + data.csv speichern<br/>Start-/Zielort nachschlagen<br/>&lt; 3 Punkte → behalten/löschen fragen"]
+    end
+    UI(["Reiter „Fahrten“: Start"]) --> RS
+    TW(["Fahrterkennung bei verbundener App<br/>(alle 5 s Geschwindigkeit)"]) --> RS

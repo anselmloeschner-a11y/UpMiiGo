@@ -1,0 +1,46 @@
+Datenschutzhinweis zu UpMiiGo (SOH-Vergleich und Kontakt)
+Stand: November 2026
+
+1. Verantwortlich
+Anselm Löschner
+Waldstr. 7, 77880 Obersasbach
+E-Mail: datenschutz@upmiigo.de
+
+2. Worum es geht
+UpMiiGo kann deinen geschätzten Batteriezustand (SOH) freiwillig und ohne Bezug zu deiner Person mit anderen Fahrern vergleichen. Das ist nur aktiv, wenn du zustimmst. Die App funktioniert ohne Einschränkung auch ohne diese Funktion. Außerdem kannst du uns aus der App heraus eine E-Mail schreiben (siehe Abschnitt 9).
+
+3. Welche Daten gesendet werden
+- geschätzter SOH (auf 0,5 % gerundet) und sein Fehlerbereich
+- der vom Batteriesteuergerät gemeldete SOH (ganze Prozent)
+- Kilometerstand, auf 1.000 km gerundet
+- Akku-Variante (36,8 kWh oder 18,7 kWh)
+- Modell des OBD-Adapters aus einer festen Liste (z. B. „OBDLink LX“, „Veepeak“, sonst „anderer“) und ob er per Bluetooth Classic oder Bluetooth LE verbunden ist. Der Bluetooth-Name, den du deinem Adapter vielleicht selbst gegeben hast, und seine Geräteadresse (MAC) werden nicht gesendet.
+- freiwillig das Fahrzeugjahr, nur als Jahreszahl: das Jahr der Erstzulassung, wenn du es in der App einträgst, sonst das Modelljahr. Das Modelljahr liest die App aus der 10. Stelle der Fahrgestellnummer (FIN). Das geschieht nur auf deinem Handy, gespeichert wird dort nur das Jahr. Die FIN wird nie gesendet. Du kannst das Senden des Jahres in den Einstellungen abschalten.
+- eine zufällige Kennung und ein zufälliger Schlüssel, die nur auf deinem Handy erzeugt werden. Der Server speichert vom Schlüssel nur einen Hashwert. Damit kann nur dein Handy deinen Eintrag ändern oder löschen.
+Der Server vermerkt zusätzlich den Monat der letzten Aktualisierung.
+Wie oft: Die App sendet nur, während sie geöffnet ist, nie im Hintergrund. Höchstens einmal am Tag und nur, wenn sich ein Wert geändert hat, sonst einmal pro Woche zur Bestätigung. Dein Eintrag wird dabei überschrieben, es entsteht kein Verlauf.
+
+Nicht gesendet werden: Fahrgestellnummer (FIN), Kennzeichen, Standort, Fahrten, Ladevorgänge, Name, E-Mail, Telefonnummer, Geräte- oder Werbe-ID.
+
+4. Zweck und Rechtsgrundlage
+Zweck ist ein Vergleich der Batteriealterung: Teilnehmende sehen in der App eine Punktwolke aus SOH und Kilometerstand aller Fahrzeuge, ohne Kennung. Das Fahrzeugjahr zeigt, wie stark die Batterie mit dem Alter nachlässt. Aus den Adaptermodellen entsteht außerdem eine Übersicht, welche OBD-Adapter mit der App funktionieren. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit in der App unter Einstellungen widerrufen. Der Widerruf gilt für die Zukunft.
+
+5. IP-Adresse und Missbrauchsschutz
+Bei jeder Verbindung wird technisch deine IP-Adresse übertragen. Der Server speichert keine Zugriffsprotokolle mit IP-Adressen. Gegen Missbrauch (z. B. massenhaft gefälschte Einträge) wird aus der IP-Adresse und einem täglich neu erzeugten Zufallswert ein gekürzter Hashwert gebildet und höchstens 24 Stunden gespeichert. Danach ist kein Rückschluss auf die IP-Adresse mehr möglich. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).
+
+6. Speicherort und Empfänger
+Die Daten liegen auf einem Server in Deutschland. netcup GmbH, D-76131 Karlsruhe betreibt die Technik als Auftragsverarbeiter. Andere Nutzer sehen nur SOH, Kilometerstand (mit einem festen Versatz von bis zu ±500 km) und Fahrzeugjahr, keine Kennung. Die Adapterübersicht enthält nur Modell und Anzahl. Es gibt keine Weitergabe an Dritte und keine Übermittlung in Länder außerhalb der EU.
+
+7. Speicherdauer
+Dein Eintrag bleibt gespeichert, bis du ihn löschst. Wird er 24 Monate lang nicht aktualisiert, löscht der Server ihn automatisch.
+
+8. Löschen und deine Rechte
+In der App unter Einstellungen → „Meine Daten löschen“ wird dein Eintrag sofort vom Server entfernt. Du hast außerdem das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Da wir dich nicht identifizieren können, brauchen wir für eine Anfrage per E-Mail die Kennung, die in der App unter Einstellungen angezeigt wird. Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Behörde deines Bundeslandes.
+
+9. Nachrichten an den Entwickler (E-Mail)
+In der App unter Einstellungen → „Nachricht an den Entwickler“ öffnet sich dein eigenes E-Mail-Programm mit der Empfängeradresse kontakt@upmiigo.de. Die App selbst sendet dabei nichts und speichert nichts. Ob und was du sendest, entscheidest du.
+Vorausgefüllt sind nur der Betreff, App-Version, Android-Version und Gerätemodell. Diese Angaben helfen bei der Fehlersuche. Du kannst sie vor dem Senden löschen.
+Wenn du die E-Mail sendest, erhalten wir deine E-Mail-Adresse, deinen Namen (falls dein E-Mail-Programm ihn mitschickt), den Inhalt deiner Nachricht und eventuelle Anhänge. Wir verknüpfen die Nachricht nicht mit einem Eintrag im SOH-Vergleich, außer du nennst uns selbst deine Kennung.
+Zweck ist, deine Nachricht zu beantworten und die App zu verbessern. Rechtsgrundlage ist unser berechtigtes Interesse an der Beantwortung von Anfragen (Art. 6 Abs. 1 lit. f DSGVO). Betrifft deine Nachricht deine Datenschutzrechte, ist Rechtsgrundlage die Erfüllung unserer rechtlichen Pflichten (Art. 6 Abs. 1 lit. c DSGVO).
+Die E-Mails liegen in einem Postfach bei unserem E-Mail-Anbieter IONOS SE, D-56410 Montabaur, der als Auftragsverarbeiter tätig ist. Wir geben sie nicht an Dritte weiter. Bitte beachte: E-Mails sind in der Regel nur auf dem Transportweg verschlüsselt. Schicke uns deshalb keine sensiblen Daten.
+Wir löschen deine Nachricht, sobald deine Anfrage erledigt ist, spätestens nach 12 Monaten. Das gilt nicht, wenn wir sie wegen gesetzlicher Pflichten länger aufbewahren müssen.

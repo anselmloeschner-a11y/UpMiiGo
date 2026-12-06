@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy notice for UpMiiGo (SOH comparison and contact) – UpMiiGo</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1a2433}
+h1{font-size:1.5rem;color:#1565c0} h2{font-size:1.1rem;margin-top:1.6rem} .stand{color:#606f80}
+</style>
+</head>
+<body>
+<!-- Same text as in the app: src/MiiBmsReader/Assets/datenschutz.en.txt. Keep both in sync with the German version (datenschutz.html). -->
+<h1>Privacy notice for UpMiiGo (SOH comparison and contact)</h1>
+<p class="stand">Version: November 2026</p>
+<p class="stand"><a href="datenschutz.html">Deutsche Fassung</a></p>
+<p>(Translation for convenience. The German version is legally binding.)</p>
+<h2>1. Controller</h2>
+<p>Anselm Löschner</p>
+<p>Waldstr. 7, 77880 Obersasbach</p>
+<p>E-Mail: datenschutz@upmiigo.de</p>
+<h2>2. What this is about</h2>
+<p>UpMiiGo can compare your estimated battery health (SOH) with other drivers, voluntarily and without any link to your person. This is only active if you agree. The app works without restriction without this feature. You can also send us an email from within the app (see section 9).</p>
+<h2>3. Which data is sent</h2>
+<ul>
+<li>estimated SOH (rounded to 0.5 %) and its error range</li>
+<li>the SOH reported by the battery control unit (whole percent)</li>
+<li>odometer reading, rounded to 1,000 km</li>
+<li>battery variant (e.g. 36.8 kWh)</li>
+<li>model of the OBD adapter from a fixed list (e.g. “OBDLink LX”, “Veepeak”, otherwise “other”) and whether it connects via Bluetooth Classic or Bluetooth LE. The Bluetooth name you may have given your adapter yourself and its device address (MAC) are not sent.</li>
+<li>optionally the vehicle year, as a year only: the year of first registration if you enter it in the app, otherwise the model year. The app reads the model year from the 10th character of the vehicle identification number (VIN). This happens only on your phone, and only the year is stored there. The VIN is never sent. You can switch off sending the year in Settings.</li>
+<li>a random ID and a random key, both generated only on your phone. The server stores only a hash of the key. This means only your phone can change or delete your entry.</li>
+</ul>
+<p>The server also records the month of the last update.</p>
+<p>How often: the app only sends data while it is open, never in the background. At most once a day and only if a value has changed, otherwise once a week as confirmation. Your entry is overwritten each time, no history is kept.</p>
+<p>Not sent: vehicle identification number (VIN), number plate, location, trips, charging sessions, name, email, phone number, device or advertising ID.</p>
+<h2>4. Purpose and legal basis</h2>
+<p>The purpose is to compare battery ageing: participants see a scatter plot of SOH and odometer readings of all vehicles in the app, without IDs. The vehicle year shows how much the battery degrades with age. The adapter models are also used to compile an overview of which OBD adapters work with the app. The legal basis is your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time in the app under Settings. Withdrawal applies to the future.</p>
+<h2>5. IP address and abuse protection</h2>
+<p>Your IP address is technically transmitted with every connection. The server does not keep access logs with IP addresses. To protect against abuse (e.g. mass fake entries), a shortened hash is formed from the IP address and a random value that is renewed daily, and stored for at most 24 hours. After that, no conclusion about the IP address is possible. The legal basis is our legitimate interest in secure operation (Art. 6(1)(f) GDPR).</p>
+<h2>6. Storage location and recipients</h2>
+<p>The data is stored on a server in Germany. netcup GmbH, D-76131 Karlsruhe operates the technology as a processor. Other users only see SOH, odometer (with a fixed offset of up to ±500 km) and vehicle year, no ID. The adapter overview only contains model and count. There is no disclosure to third parties and no transfer to countries outside the EU.</p>
+<h2>7. Storage period</h2>
+<p>Your entry remains stored until you delete it. If it is not updated for 24 months, the server deletes it automatically.</p>
+<h2>8. Deletion and your rights</h2>
+<p>In the app under Settings → “Delete my data”, your entry is removed from the server immediately. You also have the right of access, rectification, erasure, restriction of processing, data portability and objection. As we cannot identify you, we need the ID shown in the app under Settings for a request by email. You can lodge a complaint with a data protection supervisory authority, for example the authority of your federal state.</p>
+<h2>9. Messages to the developer (email)</h2>
+<p>In the app under Settings → “Message the developer”, your own email app opens with the recipient address kontakt@upmiigo.de. The app itself sends nothing and stores nothing. You decide whether and what you send.</p>
+<p>Only the subject, app version, Android version and device model are prefilled. This information helps with troubleshooting. You can delete it before sending.</p>
+<p>If you send the email, we receive your email address, your name (if your email app includes it), the content of your message and any attachments. We do not link the message to an entry in the SOH comparison unless you tell us your ID yourself.</p>
+<p>The purpose is to answer your message and improve the app. The legal basis is our legitimate interest in answering enquiries (Art. 6(1)(f) GDPR). If your message concerns your data protection rights, the legal basis is the fulfilment of our legal obligations (Art. 6(1)(c) GDPR).</p>
+<p>The emails are kept in a mailbox at our email provider IONOS SE, D-56410 Montabaur (Germany), which acts as a processor. We do not pass them on to third parties. Please note: emails are usually only encrypted in transit, so please do not send us sensitive data.</p>
+<p>We delete your message once your request has been dealt with, at the latest after 12 months. This does not apply if we have to keep it longer because of legal obligations.</p>
+</body>
+</html>

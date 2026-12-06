@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UpMiiGo – battery app for e-up!, Mii electric and Citigo e iV</title>
+<meta name="description" content="UpMiiGo reads the battery management system of the VW e-up!, Seat Mii electric and Skoda Citigo e iV through a Bluetooth OBD adapter: state of charge, 84 cell voltages, SOH estimate, trips, charging curves and more.">
+<link rel="canonical" href="https://upmiigo.de/en/">
+<link rel="alternate" hreflang="de" href="https://upmiigo.de/">
+<link rel="alternate" hreflang="en" href="https://upmiigo.de/en/">
+<link rel="alternate" hreflang="x-default" href="https://upmiigo.de/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=2026-11-23d">
+<meta name="theme-color" content="#1565c0">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="34" height="34">UpMiiGo</a>
+    <nav class="main" aria-label="Main menu">
+      <a class="opt" href="#screens">Screenshots</a>
+      <a class="opt" href="#features">Features</a>
+      <a class="opt" href="#start">Get started</a>
+      <a class="opt" href="#adapters">Adapters</a>
+      <a class="opt" href="#faq">FAQ</a>
+      <a class="lang" href="/" hreflang="de" lang="de">Deutsch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Android app · free · no account</p>
+      <h1>Look inside your battery, cell by cell.</h1>
+      <p class="lead">UpMiiGo reads the battery management system of your small electric car through a Bluetooth OBD adapter. State of charge, all 84 cell voltages, temperatures, battery health (SOH), trips and charging curves, right on your phone.</p>
+      <ul class="cars" aria-label="Supported cars">
+        <li>VW e-up!</li><li>Seat Mii electric</li><li>Skoda Citigo e iV</li>
+      </ul>
+      <div class="btns">
+        <a class="btn solid" href="#get">Get the app</a>
+        <a class="btn ghost" href="#features">What it does</a>
+      </div>
+    </div>
+    <div>
+      <a class="hero-shot" href="/assets/screens/uebersicht.jpg"><div class="device"><span class="btn-side"></span><img src="/assets/screens/uebersicht.jpg" width="922" height="1521" fetchpriority="high" decoding="async" alt="UpMiiGo overview: state of charge 71 %, power, voltage 325 V, current, battery temperature, 12 V system, and highest and lowest cell voltage"></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>What the app looks like</h2>
+    <p class="sub">Real screenshots from UpMiiGo (German interface), taken in a car with an OBDLink LX. Tap an image to see it full size.</p>
+    <div class="gallery">
+    <ul class="shots" aria-label="Screenshots">
+      <li><figure class="shot">
+        <a href="/assets/screens/uebersicht.jpg"><div class="device"><span class="btn-side"></span><img src="/assets/screens/uebersicht.jpg" width="922" height="1521" loading="lazy" decoding="async" alt="UpMiiGo overview: state of charge 71 %, power, voltage 325 V, current, battery temperature, 12 V system, and highest and lowest cell voltage"></div></a>
+        <figcaption><strong>Overview</strong><span>State of charge, power, voltage, current, battery temperature and 12 V system at a glance, plus the highest and lowest cell voltage.</span></figcaption>
+      </figure></li>
+      <li><figure class="shot">
+        <a href="/assets/screens/zellspannungen.jpg"><div class="device"><span class="btn-side"></span><img src="/assets/screens/zellspannungen.jpg" width="922" height="1521" loading="lazy" decoding="async" alt="Bar chart of the voltages of all 84 cells in 14 modules with minimum and maximum marked, followed by a table of cell voltages per module"></div></a>
+        <figcaption><strong>All 84 cells</strong><span>The voltage of every single cell as a chart with minimum and maximum marked, followed by the values per module.</span></figcaption>
+      </figure></li>
+      <li><figure class="shot">
+        <a href="/assets/screens/zelltemperaturen.jpg"><div class="device"><span class="btn-side"></span><img src="/assets/screens/zelltemperaturen.jpg" width="922" height="1521" loading="lazy" decoding="async" alt="Battery temperature sensors plus capacity 107 Ah of 120 Ah, SoH reported by the battery controller, and total energy charged and discharged"></div></a>
+        <figcaption><strong>Temperatures and health</strong><span>The temperature sensors in the battery, remaining capacity, SoH reported by the battery controller and total energy charged and discharged.</span></figcaption>
+      </figure></li>
+      <li><figure class="shot">
+        <a href="/assets/screens/soh.jpg"><div class="device"><span class="btn-side"></span><img src="/assets/screens/soh.jpg" width="922" height="1521" loading="lazy" decoding="async" alt="Estimated state of health 93 % with error range, comparison with the BMS value, and a chart of SOH by mileage for the anonymous comparison with other cars"></div></a>
+        <figcaption><strong>SOH estimate</strong><span>The app's own estimate of battery health with error range, the BMS value for comparison and, if you like, the anonymous comparison with other cars.</span></figcaption>
+      </figure></li>
+    </ul>
+    </div>
+    <p class="swipe-hint">Swipe or scroll sideways to browse.</p>
+  </div>
+</section>
+
+<section class="alt" id="features">
+  <div class="wrap">
+    <h2>What the app does</h2>
+    <p class="sub">Everything the battery controller reports, laid out clearly. Your data stays on your phone.</p>
+    <div class="grid">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+        <h3>Overview and live values</h3>
+        <p>State of charge, pack voltage, current, power, temperature and cell min/max.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M9 20V6M14 20v-8M19 20V4"/></svg></div>
+        <h3>All 84 cells</h3>
+        <p>Every cell voltage as a bar chart with the highest and lowest cell marked, plus up to 16 temperature sensors.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h15v10H3zM21 10v4M7 11v2M11 11v2"/></svg></div>
+        <h3>SOH estimate</h3>
+        <p>The app estimates usable capacity from state of charge and amp-hours drawn, with an error range. If you like, it collects data points in the background while the car is awake.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4v16h16"/><circle cx="9" cy="9" r="1.3"/><circle cx="14" cy="12" r="1.3"/><circle cx="17" cy="7" r="1.3"/><circle cx="10" cy="15" r="1.3"/></svg></div>
+        <h3>Anonymous SOH comparison</h3>
+        <p>Optional: compare your battery with other cars in a scatter plot of SOH over mileage. No account, no VIN, no location.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <h3>Trips with map</h3>
+        <p>Record trips, even with the screen locked. Track on OpenStreetMap, coloured by speed, consumption or power, regeneration in blue. Share as an image or CSV.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Charging curve</h3>
+        <p>Charging sessions are detected automatically and saved as a curve of power and state of charge, with AC/DC, energy, peak power and time from 10 to 80 %.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0M12 14l4-5"/></svg></div>
+        <h3>0–100 km/h</h3>
+        <p>Measure acceleration: the start is detected automatically, times for 30, 50 and 100 km/h, a chart with motor power and best times.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 16l1.5-5h11L19 16M4 16h16v3H4zM7 19v1.5M17 19v1.5"/></svg></div>
+        <h3>Android Auto</h3>
+        <p>State of charge, power, cells, battery temperature and SOH on your car's display too.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18"/></svg></div>
+        <h3>Light, dark, your colour</h3>
+        <p>Dark theme and six accent colours. The app is available in English and German.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <h2>Getting started</h2>
+    <p class="sub">All you need is an Android phone and a Bluetooth OBD adapter.</p>
+    <ol class="steps">
+      <li><strong>Plug in the adapter</strong>The OBD port is in the driver's footwell, below the dashboard.</li>
+      <li><strong>Wake the car</strong>Ignition on, “Ready” or charging. While the car sleeps, the battery controller doesn't answer.</li>
+      <li><strong>Connect</strong>Tap “Connect” in the app. It finds Bluetooth LE adapters by itself; pair Classic adapters once in Android. For Bluetooth LE adapters, location often has to be switched on and allowed for the app, because Android ties the search for Bluetooth devices to it.</li>
+      <li><strong>Read</strong>“Read all” for a full snapshot or “Live” for running values.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt" id="adapters">
+  <div class="wrap">
+    <h2>Which adapter works?</h2>
+    <p class="sub">The app needs an ELM327-compatible Bluetooth OBD adapter that passes long CAN responses through completely. Reliable brand-name adapters are usually the better choice. Wi-Fi adapters don't work.</p>
+    <table class="table">
+      <thead><tr><th>Adapter</th><th>Connection</th><th>Status</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>OBDLink LX</td><td>Bluetooth Classic</td><td><span class="badge good">✓ tested</span></td><td class="note">Works. Pair it once in Android's Bluetooth settings.</td></tr>
+        <tr><td>Veepeak OBDCheck BLE+</td><td>Bluetooth LE</td><td><span class="badge good">✓ tested</span></td><td class="note">Works. Don't pair it, the app finds it by itself.</td></tr>
+        <tr><td>OBDLink MX+</td><td>Bluetooth Classic</td><td><span class="badge warn">untested</span></td><td class="note">Same technology as the LX, should work.</td></tr>
+        <tr><td>OBDLink CX</td><td>Bluetooth LE</td><td><span class="badge warn">untested</span></td><td class="note">Should work.</td></tr>
+        <tr><td>Vgate iCar Pro BLE</td><td>Bluetooth LE</td><td><span class="badge warn">untested</span></td><td class="note">Should work.</td></tr>
+        <tr><td>Cheap ELM327 clones (v1.5/v2.1)</td><td>Bluetooth</td><td><span class="badge bad">not recommended</span></td><td class="note">Often incomplete: long responses (e.g. cell voltages) are missing or the connection drops.</td></tr>
+        <tr><td>Wi-Fi adapters</td><td>Wi-Fi</td><td><span class="badge bad">not supported</span></td><td class="note">The app only connects via Bluetooth.</td></tr>
+      </tbody>
+    </table>
+    <p class="sub" style="margin-top:1rem">Tried another adapter? A short note to <a href="mailto:kontakt@upmiigo.de">kontakt@upmiigo.de</a> helps complete the list.</p>
+  </div>
+</section>
+
+<section id="safe">
+  <div class="wrap">
+    <h2>Read only, nothing changed</h2>
+    <p class="sub">UpMiiGo only sends read requests. Commands that write to the car, reset anything or start routines are blocked in the app. Recordings, trips and charging curves stay on your phone.</p>
+    <div class="notice"><strong>Note:</strong> UpMiiGo is a private project and not affiliated with Volkswagen, Seat or Skoda. Values come straight from the control units; the SOH estimate is experimental. Use at your own risk, and please don't operate your phone while driving.</div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <details><summary>Which model years are supported?</summary>
+      <p>The 2020-onward models with the 36.8 kWh battery and 84 cells: VW e-up! (model year 2020 and later), Seat Mii electric and Skoda Citigo e iV. The older e-up! up to 2019 with 102 cells is not supported yet.</p></details>
+    <details><summary>What is SOH, and how accurate is the estimate?</summary>
+      <p>SOH (state of health) is the remaining capacity compared to new. The app divides the amp-hours drawn by the drop in state of charge. The more sections with a large state-of-charge swing it collects, the smaller the shown error range. The app also shows the value the battery controller reports itself.</p></details>
+    <details><summary>What is sent for the anonymous SOH comparison?</summary>
+      <p>Only if you agree: estimated SOH, BMS SOH, mileage rounded to 1,000 km, battery variant and the adapter model from a fixed list. No VIN, no location, no account. You can withdraw at any time and delete your entry in the app. Details in the <a href="https://api.upmiigo.de/datenschutz-en.html">privacy notice for the SOH comparison</a>.</p></details>
+    <details><summary>Does the adapter drain the 12 V battery?</summary>
+      <p>A plugged-in adapter draws a little power. Background collection checks the 12 V voltage first and sends no requests while the car is asleep. If you leave the car parked for a long time, unplug the adapter.</p></details>
+    <details><summary>Is there an iPhone version?</summary>
+      <p>No, UpMiiGo is Android only.</p></details>
+  </div>
+</section>
+
+<section id="get">
+  <div class="wrap">
+    <h2>Get the app</h2>
+    <p class="sub">UpMiiGo is in testing and not yet on the Google Play Store. You can download the app here as an APK. Feedback is welcome at <a href="mailto:kontakt@upmiigo.de">kontakt@upmiigo.de</a>.</p>
+    <div class="btns">
+      <a class="btn solid" href="/download/upmiigo-1.2.apk" download>Download APK</a>
+    </div>
+    <p class="dl-meta">Version 1.2 · 32 MB · Android 8 or newer</p>
+    <p class="dl-meta">SHA-256 of the file (<a href="/download/upmiigo-1.2.sha256.txt">as a file</a>):<br><span class="hash">11ec0acb7865073fc80635d7b8164c5d16ddf5b1e93032299cab320ffc27e9e5</span></p>
+    <p class="dl-meta">SHA-256 of the signing certificate (the same for every version):<br><span class="hash">DD:63:B0:45:42:7A:33:B4:61:8D:7C:42:A5:46:47:83:62:EC:B6:BF:25:E4:E8:F2:AD:7F:FE:14:A4:77:1C:AD</span></p>
+    <details style="margin-top:1.2rem">
+      <summary>Installing and verifying the download</summary>
+      <p>When you first open the APK, Android asks whether your browser or file manager may install apps. Allow it once, then install.</p>
+      <p>Checksum on Windows (PowerShell): <span class="hash">Get-FileHash .\upmiigo-1.2.apk</span>, on Linux or macOS: <span class="hash">sha256sum upmiigo-1.2.apk</span>. The value shown must match the one above.</p>
+      <p><span class="hash">apksigner verify --print-certs upmiigo-1.2.apk</span> (Android SDK) shows the certificate as “SHA-256 digest”. If it matches, the APK comes from me. Later updates can only be installed if they are signed with the same certificate.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>UpMiiGo · battery diagnostics for VW e-up!, Seat Mii electric and Skoda Citigo e iV. Not an official manufacturer product.</p>
+    <nav aria-label="Legal">
+      <a href="/en/imprint.html">Imprint</a>
+      <a href="/en/privacy.html">Privacy</a>
+      <a href="https://api.upmiigo.de/datenschutz-en.html">Privacy: SOH comparison</a>
+      <a href="/" hreflang="de" lang="de">Deutsch</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

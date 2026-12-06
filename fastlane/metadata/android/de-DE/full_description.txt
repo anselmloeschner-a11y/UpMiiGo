@@ -1,0 +1,28 @@
+<p>UpMiiGo liest das Batteriemanagement (BMS) eines <b>Seat Mii electric</b>, <b>VW e-up!</b> oder <b>Skoda Citigo e iV</b> über einen Bluetooth-OBD-Adapter aus. Unterstützt werden Bluetooth-Classic-Adapter wie der OBDLink LX und Bluetooth-LE-Adapter wie der Veepeak OBDCheck BLE+.</p>
+
+<p><b>Akku live</b></p>
+<ul>
+<li>SoC wie im Kombiinstrument und absolut, Packspannung, Strom, Leistung, Temperatur</li>
+<li>Alle 84 Zellspannungen als Balkendiagramm, bis zu 16 Temperatursensoren</li>
+<li>Kapazität in Ah, SoH laut BMS, Lebenszeit-Zähler in kWh</li>
+</ul>
+
+<p><b>Fahrten und Laden</b></p>
+<ul>
+<li>Fahrten aufzeichnen (auch bei gesperrtem Bildschirm) mit Akku-, Antriebs- und GPS-Daten</li>
+<li>Track auf OpenStreetMap, eingefärbt nach Geschwindigkeit, Verbrauch, Leistung und mehr</li>
+<li>Ladekurven werden automatisch erkannt, AC/DC, Zeit 10 → 80 %</li>
+<li>Beschleunigungsmessung 0–30/50/100 km/h</li>
+<li>Export als CSV, Karte als Bild teilen</li>
+</ul>
+
+<p><b>SOH-Schätzung (experimentell)</b></p>
+<p>Auf Wunsch fragt die App das Auto im Hintergrund regelmäßig ab und schätzt den Gesundheitszustand des Akkus aus entnommenen Ah und SoC-Hub.</p>
+
+<p><b>Anonymer SOH-Vergleich (freiwillig)</b></p>
+<p>Nur nach ausdrücklicher Zustimmung sendet die App den geschätzten SOH, den gerundeten km-Stand, die Akku-Variante und das Adaptermodell an upmiigo.de, um ihn mit anderen Fahrzeugen zu vergleichen. Es werden keine FIN, kein Ort und kein Konto übertragen. Der Eintrag lässt sich jederzeit in der App löschen.</p>
+
+<p><b>Netzwerk</b></p>
+<p>Die App lädt Kartenkacheln von OpenStreetMap und prüft beim Start auf upmiigo.de, ob es eine neue Version gibt. Sie enthält keine Werbung und keine Tracker.</p>
+
+<p>Sprachen: Deutsch und Englisch.</p>

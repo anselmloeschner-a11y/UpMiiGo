@@ -1,0 +1,22 @@
+flowchart TD
+    subgraph SRC["Datenpunkte (files/soh/points.json)"]
+        P1["Verbinden / Trennen"]
+        P2["Hintergrundprüfung<br/>Start · Zwischenpunkt · Ende"]
+        P3["Ladebeginn / Ladeende"]
+        P4["„Jetzt erfassen“ (Reiter SOH)"]
+    end
+    SRC --> CALC["SohCalculator: Abschnitte mit ≥ x % SoC-Hub<br/>Kapazität = Ah / ΔSoC, SOH = Kapazität / 120 Ah<br/>gewichtet mit ΔSoC², Fehlerbereich"]
+    CALC --> VIEW["Reiter „SOH“: Geschätzter SOH,<br/>Abschnitte, Datenpunkte"]
+
+    VIEW --> OPT{"Anonymer Vergleich<br/>eingewilligt?"}
+    OPT -- nein --> OWN["Punktwolke nur mit eigenem Punkt<br/>nichts gesendet oder abgerufen"]
+    OPT -- ja --> SYNC{"SyncAsync<br/>(App-Start/OnResume, Reiter SOH)<br/>Schätzung mit km vorhanden?"}
+    SYNC -- nein --> WAITD["noch nichts senden"]
+    SYNC -- ja --> NEED{"NeedsUpload:<br/>geändert (max. 1×/Tag)<br/>oder 1 Woche vergangen?"}
+    NEED -- nein --> LOAD
+    NEED -- ja --> POST["POST /v1/report<br/>SOH (0,5-%-Schritte), BMS-SOH, km auf 1000 gerundet,<br/>Akku-Variante, Adaptermodell, ggf. Jahr<br/>Kennung + Geheimnis (zufällig, lokal)"]
+    POST --> LOAD["Vergleichsdaten laden"]
+    LOAD --> SCAT["Punktwolke SOH über km<br/>alle Fahrzeuge, eigenes orange<br/>fester Versatz je Kennung (JitterKm)"]
+
+    SETT(["Einstellungen"]) --> DEL["„Meine Daten löschen“<br/>POST /v1/delete, Kennung vergessen"]
+    SETT --> TOG["Vergleich ein/aus,<br/>Fahrzeugjahr ein/aus, Akku-Variante"]

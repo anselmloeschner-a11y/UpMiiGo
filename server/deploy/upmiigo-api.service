@@ -1,0 +1,30 @@
+# /etc/systemd/system/upmiigo-api.service
+[Unit]
+Description=UpMiiGo API (anonymer SOH-Vergleich)
+After=network.target mysql.service mariadb.service
+
+[Service]
+Type=simple
+User=upmiigo
+Group=upmiigo
+WorkingDirectory=/opt/upmiigo-api
+EnvironmentFile=/etc/upmiigo-api.env
+ExecStart=/usr/bin/node src/server.js
+Restart=on-failure
+RestartSec=5
+
+# Absicherung: Der Dienst darf nur lesen und nichts außerhalb seines Ordners
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

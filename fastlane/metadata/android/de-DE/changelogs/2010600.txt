@@ -1,0 +1,1 @@
+Erste Veröffentlichung im eigenen F-Droid-Repo. Neues Versionsschema (versionCode 2010600).

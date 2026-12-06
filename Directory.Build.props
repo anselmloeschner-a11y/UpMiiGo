@@ -1,0 +1,21 @@
+<Project>
+  <!--
+    Build-Ausgaben (obj/bin) außerhalb von HiDrive ablegen.
+    Der Sync-Client greift sonst während des Builds auf halb geschriebene Dateien zu
+    (z. B. XABAA7024 "... .apk ist kein ZIP-Archiv").
+    Der Quellcode bleibt im Repo, nur die Zwischen- und Ausgabedateien liegen unter
+    C:\Build\MiiBmsReader\<Projekt>\obj bzw. \bin.
+    Anderer Ort: Umgebungsvariable UPMIIGO_BUILD_ROOT setzen.
+    Gilt nur unter Windows; auf anderen Systemen bleibt alles wie gewohnt im Projektordner.
+  -->
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <UpMiiGoBuildRoot Condition="'$(UPMIIGO_BUILD_ROOT)' != ''">$(UPMIIGO_BUILD_ROOT)</UpMiiGoBuildRoot>
+    <UpMiiGoBuildRoot Condition="'$(UpMiiGoBuildRoot)' == ''">C:\Build\MiiBmsReader</UpMiiGoBuildRoot>
+    <!-- Google-Play-Build (-p:UpMiiGoStore=play) bekommt eigene Ordner, damit er nicht mit dem APK-Release kollidiert -->
+    <UpMiiGoOutSuffix Condition="'$(UpMiiGoStore)' == 'play'">-play</UpMiiGoOutSuffix>
+    <BaseIntermediateOutputPath>$(UpMiiGoBuildRoot)\$(MSBuildProjectName)\obj$(UpMiiGoOutSuffix)\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(UpMiiGoBuildRoot)\$(MSBuildProjectName)\bin$(UpMiiGoOutSuffix)\</BaseOutputPath>
+    <!-- Alte obj/bin-Ordner im Projektordner nicht mehr als Quellen einlesen (sonst doppelte Klassen) -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj\**;bin\**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

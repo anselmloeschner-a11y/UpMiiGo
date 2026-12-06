@@ -1,0 +1,45 @@
+# /etc/apache2/sites-available/upmiigo-web.conf
+# Statische Infoseite für upmiigo.de und www.upmiigo.de (kein PHP, kein Proxy).
+# Certbot erzeugt daraus den HTTPS-Teil (upmiigo-web-le-ssl.conf) und leitet HTTP auf HTTPS um.
+<VirtualHost *:80>
+    ServerName upmiigo.de
+    ServerAlias www.upmiigo.de
+    DocumentRoot /var/www/upmiigo.de
+
+    # www.upmiigo.de → upmiigo.de (Pfad bleibt erhalten)
+    <If "%{HTTP_HOST} == 'www.upmiigo.de'">
+        Redirect permanent "/" "https://upmiigo.de/"
+    </If>
+
+    <Directory /var/www/upmiigo.de>
+        Options -Indexes -FollowSymLinks
+        AllowOverride None
+        Require all granted
+    </Directory>
+
+    ErrorDocument 404 /404.html
+
+    # Datenschutz: kein Zugriffsprotokoll (also keine IP-Adressen) …
+    # Ohne eigene CustomLog-Zeile würde Debian/Ubuntu über conf-enabled/other-vhosts-access-log.conf
+    # trotzdem jeden Aufruf mit IP in other_vhosts_access.log schreiben. Deshalb ausdrücklich ins Leere:
+    CustomLog /dev/null common
+    # … und im Fehlerprotokoll keine Client-IP (%a fehlt im Format)
+    ErrorLog ${APACHE_LOG_DIR}/upmiigo-web-error.log
+    ErrorLogFormat "[%{u}t] [%-m:%l] %M"
+
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "DENY"
+    Header always set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'"
+    Header always set Permissions-Policy "geolocation=(), camera=(), microphone=()"
+
+    # Bilder, Icons und CSS eine Woche im Browser-Cache, HTML immer frisch prüfen
+    <FilesMatch "\.(css|svg|png|jpg|webp|ico)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+
+    ServerSignature Off
+</VirtualHost>

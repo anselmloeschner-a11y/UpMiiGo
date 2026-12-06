@@ -1,0 +1,72 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MiiBmsReader</RootNamespace>
+    <ApplicationId>de.upmiigo.miibmsreader</ApplicationId>
+    <!-- Versionsnummer: nur AppVersion von Hand pflegen (Major.Minor.Patch, je 0–99).
+         Release: versionCode = 2.000.000 + Major·10.000 + Minor·100 + Patch (1.6.0 → 2010600).
+         Fest und reproduzierbar, damit F-Droid-Repo und Obtainium Updates sauber erkennen.
+         Der Sockel 2.000.000 liegt über allen bisher verteilten Codes (alter Minutenzähler, 1.2 = 994657).
+         Debug: Build-Nummer = Minuten seit 1.1.2025 (UTC), steigt mit jedem Build, Anzeige mit Zeitstempel. -->
+    <AppVersion>1.6.0</AppVersion>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <_UpVerMajor>$([System.Version]::Parse('$(AppVersion)').Major)</_UpVerMajor>
+    <_UpVerMinor>$([System.Version]::Parse('$(AppVersion)').Minor)</_UpVerMinor>
+    <_UpVerPatch>$([System.Version]::Parse('$(AppVersion)').Build)</_UpVerPatch>
+    <_UpVerCode>$([MSBuild]::Multiply($(_UpVerMajor), 10000))</_UpVerCode>
+    <_UpVerCode>$([MSBuild]::Add($(_UpVerCode), $([MSBuild]::Multiply($(_UpVerMinor), 100))))</_UpVerCode>
+    <_UpVerCode>$([MSBuild]::Add($(_UpVerCode), $(_UpVerPatch)))</_UpVerCode>
+    <ApplicationVersion>$([MSBuild]::Add(2000000, $(_UpVerCode)))</ApplicationVersion>
+    <ApplicationDisplayVersion>$(AppVersion)</ApplicationDisplayVersion>
+    <!-- Signieren über die Kommandozeile (optional; Visual Studio „Archivieren“ geht weiter wie bisher).
+         Gesetzt werden nur Umgebungsvariablen, keine Passwörter im Repo:
+         UPMIIGO_KEYSTORE (Pfad zur .keystore), UPMIIGO_KEY_ALIAS, UPMIIGO_KEYSTORE_PASS, UPMIIGO_KEY_PASS. -->
+    <AndroidKeyStore Condition="'$(UPMIIGO_KEYSTORE)' != ''">true</AndroidKeyStore>
+    <AndroidSigningKeyStore>$(UPMIIGO_KEYSTORE)</AndroidSigningKeyStore>
+    <AndroidSigningKeyAlias>$(UPMIIGO_KEY_ALIAS)</AndroidSigningKeyAlias>
+    <AndroidSigningStorePass>env:UPMIIGO_KEYSTORE_PASS</AndroidSigningStorePass>
+    <AndroidSigningKeyPass>env:UPMIIGO_KEY_PASS</AndroidSigningKeyPass>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' != 'Release'">
+    <AppBuildNumber>$([System.Math]::Floor($([MSBuild]::Divide($([MSBuild]::Subtract($([System.DateTime]::UtcNow.Ticks), 638712864000000000)), 600000000))))</AppBuildNumber>
+    <ApplicationVersion>$(AppBuildNumber)</ApplicationVersion>
+    <ApplicationDisplayVersion>$(AppVersion) ($([System.DateTime]::Now.ToString('yyyy-MM-dd HH:mm')))</ApplicationDisplayVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Für Debug-Builds direkt aufs Handy -->
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+  </PropertyGroup>
+
+  <!-- Google Play: dotnet publish src/MiiBmsReader/MiiBmsReader.csproj -c Release -p:UpMiiGoStore=play
+       Unterschiede zum APK für Webseite/F-Droid-Repo:
+       - Android App Bundle (.aab) statt APK
+       - PLAYSTORE: keine Update-Prüfung gegen upmiigo.de (Play erlaubt Updates nur über Play)
+       - Manifest-Overlay: USE_EXACT_ALARM raus (bei Play nur für Wecker-/Kalender-Apps erlaubt),
+         stattdessen SCHEDULE_EXACT_ALARM für alle Android-Versionen (Nutzer erteilt es in den Einstellungen) -->
+  <PropertyGroup Condition="'$(UpMiiGoStore)' == 'play'">
+    <AndroidPackageFormat>aab</AndroidPackageFormat>
+    <DefineConstants>$(DefineConstants);PLAYSTORE</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(UpMiiGoStore)' == 'play'">
+    <AndroidManifestOverlay Include="Play\AndroidManifest.play.xml" />
+    <Compile Remove="Platform\CarApp.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- OpenStreetMap-Karte für die Fahrten-Ansicht -->
+    <PackageReference Include="Mapsui.Android" Version="5.2.0" />
+    <!-- Android Auto (nicht in der Play-Version) -->
+    <PackageReference Include="Xamarin.AndroidX.Car.App.App" Version="1.7.0.4" Condition="'$(UpMiiGoStore)' != 'play'" />
+  </ItemGroup>
+
+</Project>

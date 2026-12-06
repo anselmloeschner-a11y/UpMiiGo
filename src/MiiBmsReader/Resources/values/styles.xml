@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Normales App-Theme (wird in MainActivity.OnCreate gesetzt) -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/app_background</item>
+        <item name="android:statusBarColor">@color/app_status_bar</item>
+    </style>
+
+    <!-- Dunkles Design: dunkle Systemelemente (Auswahllisten, Dialoge, Eingabefelder) -->
+    <style name="AppTheme.Dark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/app_background_dark</item>
+        <item name="android:statusBarColor">@color/app_status_bar</item>
+    </style>
+
+    <!-- Start-Theme: zeigt das Logo, solange die App lädt, statt eines weißen Bildschirms -->
+    <style name="AppTheme.Starting">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="android:statusBarColor">@color/ic_launcher_background</item>
+        <item name="android:navigationBarColor">@color/ic_launcher_background</item>
+    </style>
+
+    <color name="app_background">#F4F7FB</color>
+    <color name="app_background_dark">#121417</color>
+    <color name="app_status_bar">#0D47A1</color>
+</resources>
